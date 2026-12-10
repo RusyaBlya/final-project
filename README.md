@@ -1,4 +1,4 @@
-# final-project
+# final-project Шабалин Руслан
 OOOOOO HEEEEEEEEEEEEEEEEL YEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH
 # Итоговый облачный проект (CI/CD + Kubernetes + Terraform)
 
