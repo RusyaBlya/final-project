@@ -46,7 +46,10 @@ jobs:
       - name: Build Docker image
         run: docker build -t cloud-demo:final .
       - name: Load Docker image
-        run: kind load docker-image cloud-demo:final
+        run: |
+          CLUSTER_NAME=$(kind get clusters | head -n 1)
+          echo "Using kind cluster: ${CLUSTER_NAME:-kind}"
+          kind load docker-image cloud-demo:final --name "${CLUSTER_NAME:-kind}"
       - name: Deploy to Kubernetes
         run: |
           kubectl apply -f k8s/
@@ -69,9 +72,3 @@ jobs:
           kubectl get all || true
           kubectl describe deployment cloud-demo || true
           kubectl logs deployment/cloud-demo --tail=50 || true
-          - name: Ensure image in kind cluster
-        run: |
-          CLUSTER_NAME=$(kind get clusters | head -n 1)
-          if [ -n "$CLUSTER_NAME" ] && [ "$CLUSTER_NAME" != "kind" ]; then
-            kind load docker-image cloud-demo:final --name "$CLUSTER_NAME"
-          fi
