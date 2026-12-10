@@ -69,3 +69,9 @@ jobs:
           kubectl get all || true
           kubectl describe deployment cloud-demo || true
           kubectl logs deployment/cloud-demo --tail=50 || true
+          - name: Ensure image in kind cluster
+        run: |
+          CLUSTER_NAME=$(kind get clusters | head -n 1)
+          if [ -n "$CLUSTER_NAME" ] && [ "$CLUSTER_NAME" != "kind" ]; then
+            kind load docker-image cloud-demo:final --name "$CLUSTER_NAME"
+          fi
